@@ -59,8 +59,8 @@
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 5254,
-      "snapshot_sha256": "4e4bf427b07dfa02745914192f82dc53d2520c7952ddbc791deae7adbea874bf"
+      "snapshot_bytes": 6421,
+      "snapshot_sha256": "7e3f37563ea637dd482dcea1b0ab3668732c1f22b25b96a174e720610ca549c2"
     },
     "docs/source-provenance.md": {
       "change": "new release infrastructure; not part of historical acquisition",
