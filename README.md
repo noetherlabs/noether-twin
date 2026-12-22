@@ -14,13 +14,18 @@
   <a href="results/registration_development_v1/summary.json">Results&nbsp;JSON</a>
 </p>
 
-**Noether Twin** tests how accurately a model predicts the images a telescope will produce. In this experiment, we shifted the simulated mirror relative to the pupil. We gave the model eight images to estimate the shift and asked how well it could predict new images.
+<p align="center">
+  <a href="https://github.com/noetherlabs/noether-twin/actions/workflows/registration.yml"><img src="https://img.shields.io/github/actions/workflow/status/noetherlabs/noether-twin/registration.yml?branch=main&amp;label=tests" alt="Noether Twin test status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-Apache--2.0-555b86" alt="Code license, Apache 2.0"></a>
+</p>
+
+**Noether Twin** tests how accurately an optical model predicts what a telescope will see. We shifted a simulated mirror relative to the telescope pupil, then used eight calibration images to estimate the shift. We scored the model on new images.
 
 One model estimates the shift on a 128-sample pupil grid. The other keeps the nominal alignment and doubles the resolution to 256 samples.
 
 ## Registration or resolution?
 
-**The finer grid gave lower mean predictive loss in all three alignment states.** Estimating the shift helped on the 128-sample grid in both shifted states. That gain was too small to close the gap to the finer model.
+**The finer grid gave lower mean predictive loss in all three alignment states.** Estimating the shift helped on the 128-sample grid in both shifted states.
 
 ![Predictive loss for each mirror offset, with nominal fallbacks marked separately](results/registration_development_v1/predictive-loss.png)
 
