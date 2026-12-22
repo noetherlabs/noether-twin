@@ -1,51 +1,94 @@
-# Noether Twin
+<p align="center">
+  <a href="https://github.com/noetherlabs/noether-twin/blob/main/results/registration_development_v1/README.md">
+    <img src="https://raw.githubusercontent.com/noetherlabs/.github/4808528fb982fb54c6d24ea83d836aeebc90ae23/assets/noether-twin.png" alt="Noether Twin" width="100%">
+  </a>
+</p>
 
-Fixed-budget optical calibration with explicit fallback and retained evidence.
+<p align="center"><strong>Can eight calibration images replace a finer optical model?</strong></p>
 
-The current study asks whether eight focal-plane calibration images can improve a model more than increasing its pupil-grid resolution. It compares an independently implemented HCIPy optical plant with differentiable dLux models, and preserves every fit, prediction and abstention.
+<p align="center">
+  <a href="results/registration_development_v1/README.md">Study</a> &nbsp;·&nbsp;
+  <a href="docs/twin-registration.md">Protocol</a> &nbsp;·&nbsp;
+  <a href="#install-and-check">Reproduce</a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/datasets/n01labs/twin-registration-development-v1">Dataset</a> &nbsp;·&nbsp;
+  <a href="results/registration_development_v1/summary.json">Results&nbsp;JSON</a>
+</p>
 
-**Result:** calibration reduced same-grid mean predictive loss in two shifted states, but calibrated 128-sample predictions had higher mean loss than nominal 256-sample predictions in every state. At 128 samples, 18 of 32 shifted noisy fits used nominal fallback. This known-flat simulation establishes neither hardware performance nor a closed-loop control benefit.
+<p align="center">
+  <a href="https://github.com/noetherlabs/noether-twin/actions/workflows/registration.yml"><img src="https://img.shields.io/github/actions/workflow/status/noetherlabs/noether-twin/registration.yml?branch=main&amp;label=tests" alt="Noether Twin test status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-Apache--2.0-555b86" alt="Code license, Apache 2.0"></a>
+</p>
 
-[Read the study](results/registration_development_v1/README.md) · [Protocol](docs/twin-registration.md) · [Dataset](https://huggingface.co/datasets/noetherlabs/twin-registration-development-v1) · [Complete derived evidence](results/registration_development_v1/summary.json)
+**Noether Twin** tests how accurately an optical model predicts what a telescope will see. We shifted a simulated mirror relative to the telescope pupil, then used eight calibration images to estimate the shift. We scored the model on new images.
+
+One model estimates the shift on a 128-sample pupil grid. The other keeps the nominal alignment and doubles the resolution to 256 samples.
+
+## Registration or resolution?
+
+**The finer grid gave lower mean predictive loss in all three alignment states.** Estimating the shift helped on the 128-sample grid in both shifted states.
+
+![Predictive loss for each mirror offset, with nominal fallbacks marked separately](results/registration_development_v1/predictive-loss.png)
+
+[Read the paired results](results/registration_development_v1/README.md#predictive-loss) · [Inspect the fit diagnostics](results/registration_development_v1/README.md#coverage-and-numerical-diagnosis)
+
+The estimator uses five starting points. If the fits fail its acceptance checks, it keeps the nominal alignment. At 128 samples, **18 of 32** noisy shifted cases fell back to the nominal model, nine in each direction. All 18 count in the averages.
 
 ## Included
 
-- Scalar mirror–pupil registration from labelled phase-diversity images.
-- A fixed five-start estimator with charged proposals, confirmations and nominal fallback.
-- Independent optical references, finite-difference checks and complete injected packet tests.
-- A 51-unit development report with all 153 fits, three figures and reproducible plotting code.
+- An independent HCIPy simulation and differentiable dLux models at 64, 128 and 256 pupil samples.
+- A fit for one lateral mirror shift using labelled phase-diversity images, with a fixed budget for proposals and confirmations.
+- Optical reference calculations, finite-difference checks and tests with injected data.
+- All 51 development cases, 153 fits and 1,377 losses, with code to regenerate three figures.
 
-The original estimator and reported outcomes remain unchanged. All 63 unresolved fits satisfied stationarity but exceeded the declared endpoint-agreement tolerance; this numerical disagreement is not evidence of physical nonidentifiability.
+Across all grids, the 63 unresolved fits met the stationarity criterion. Their endpoints disagreed beyond the allowed tolerance. This numerical disagreement leaves open whether the physical shift is identifiable.
 
 ## Install and check
 
-Use Python 3.11 and a fresh repository-local environment. The distribution and import names remain `noether-optics` and `noether_optics` to preserve the acquisition source; keep this environment separate from other Noether repositories using those names.
+Use [uv](https://docs.astral.sh/uv/) and a fresh environment. The distribution and import names remain `noether-optics` and `noether_optics` to preserve the acquisition source. Keep this environment separate from other Noether repositories using those names.
 
 ```bash
+git clone https://github.com/noetherlabs/noether-twin.git
+cd noether-twin
 uv sync --locked --python 3.11.15 --extra jax --extra dev
 JAX_PLATFORMS=cpu JAX_ENABLE_X64=true OMP_NUM_THREADS=1 \
   uv run --no-sync pytest tests/bench/test_twin_registration.py tests/twin/test_static_mirror.py -q
 uv run --no-sync python scripts/plot_registration_development.py --output figures
 ```
 
-The [correctness workflow](.github/workflows/registration.yml) uses a pinned Python 3.11.15 environment and the committed dependency lock on relevant pushes and pull requests. Scientific tests and launcher tests run in separate interpreters: Linux counts memory inherited before `exec` in a child's lifetime peak, so resource-limit fixtures must not inherit a populated optical-model process. Every test remains included, with separate JUnit reports. The original implementation passed 128 local checks; the retained-data audit and figure review are separate evidence.
+The plotting command rebuilds the figures from [the saved summary](results/registration_development_v1/summary.json) without running any new fits.
+
+<details>
+<summary>How the correctness checks run</summary>
+
+The [correctness workflow](.github/workflows/registration.yml) pins Python 3.11.15 and the committed dependency lock. Linux includes memory inherited before `exec` in a child’s lifetime peak. Running the scientific tests and launcher tests in separate interpreters keeps the optical model out of the resource-limit fixtures. Each suite produces its own JUnit report.
+
+</details>
 
 ## Reproduce the study
 
-The protocol specifies the optical configuration, observation seeds, call budgets and resource limits. The included launcher checks the source and pinned runtime, then runs the frozen study with one CPU worker and JAX float64:
+The [protocol](docs/twin-registration.md) specifies the optics, observation seeds, call budgets and resource limits. The launcher checks the source and pinned runtime, then runs the frozen study with one CPU worker and JAX float64.
 
 ```bash
 uv run --no-sync python scripts/run_registration.py NEW_OUTPUT_ROOT --min-free-gib 4
 ```
 
-The output root must be fresh. Its `packet/` contains the study, `runtime/` retains logs and caches, and `receipt.json` records completion or the reason execution stopped. The launcher samples wall time (30 minutes), process-group memory (4 GiB), packet size (512 MiB logical / 1 GiB allocated), runtime output (256 MiB), and the requested free-space reserve. At exit it also checks the owned child's kernel-reported peak memory, including pre-`exec` memory, against the same 4 GiB limit; earlier unrelated children do not contribute. Add `--reserve-path PATH` for each additional backing filesystem, including a disk-image backing directory. Free space on a virtual volume alone need not measure its backing store.
+Choose a fresh output root. The launcher writes the study to `packet/`, logs and caches to `runtime/` and the completion status or stopping reason to `receipt.json`. Failed runs keep their partial output. Retry in a new root.
 
-Failed runs retain their partial output and require a new root for retry. The checkout lock coordinates this launcher only. These sampled controls support reproduction of reviewed code; they are not a security sandbox, a real-time guarantee or scientific qualification. Source archives run without discovering a parent Git repository. A new execution receives its own timings and artifact identities.
+<details>
+<summary>Resource limits and storage checks</summary>
 
-The [raw dataset](https://huggingface.co/datasets/noetherlabs/twin-registration-development-v1) provides the unchanged 790-file acquisition, a 51-row navigation index and scientific provenance under CC BY 4.0. See the [pinned loading example](docs/twin-registration.md#load-the-retained-data). This remains known-flat development evidence, not a held-out benchmark or a closed-loop result.
+The launcher samples wall time (30 minutes), process-group memory (4 GiB), packet size (512 MiB logical / 1 GiB allocated), runtime output (256 MiB) and the requested free-space reserve. At exit it checks the owned child’s kernel-reported peak memory, including pre-`exec` memory, against the same 4 GiB limit. Earlier unrelated children do not contribute.
+
+Add `--reserve-path PATH` for each additional backing filesystem, including a disk-image backing directory. Free space on a virtual volume alone may overstate available space on its backing store.
+
+The checkout lock coordinates this launcher only. The sampled controls support reproduction of reviewed code. They provide no sandbox, real-time guarantee or scientific qualification. Source archives run without discovering a parent Git repository. Each execution records its own timings and artifact identities.
+
+</details>
 
 ## Scope
 
-The experiment assumes a known-flat incoming wavefront, fixed flux/gain/diversity and three mirror–pupil offsets. It contains 16 noisy realizations per state plus separate mean-image diagnostics. Component timings include evidence I/O and are not control-loop deadlines. Instrument calibration drift, uncertainty in recovered physical parameters and controller consequences need separate evidence.
+The experiment assumes a known flat incoming wavefront, fixed flux, gain and diversity, and three mirror–pupil offsets. Each state has 16 noisy realizations and a separate mean-image diagnostic. These simulations measure image prediction. Hardware performance, calibration drift and closed-loop control require separate tests. Component timings include evidence I/O.
 
-See [source provenance](docs/source-provenance.md) for the exact mapping to the acquisition implementation. Code, documentation and included derived artifacts use [Apache-2.0](LICENSE).
+The [raw dataset](https://huggingface.co/datasets/n01labs/twin-registration-development-v1) includes the unchanged 790-file acquisition, a 51-row index and scientific provenance under CC BY 4.0. See the [pinned loading example](docs/twin-registration.md#load-the-retained-data). These are development results. Held-out performance remains untested.
+
+[Noether Labs](https://github.com/noetherlabs) · [Source provenance](docs/source-provenance.md) · [Apache-2.0 for code, documentation and derived artifacts](LICENSE)
