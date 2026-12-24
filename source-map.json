@@ -11,12 +11,12 @@
       "snapshot_sha256": "e49b0bad89c4caf2a07bb3fa625ff431977115a81a39b455061e96534be291a0"
     },
     ".github/workflows/registration.yml": {
-      "change": "Include contributor guide in review coverage",
+      "change": "Pin checkout 7.0.1 and setup-uv 10.4.2 for registration checks",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
       "snapshot_bytes": 3126,
-      "snapshot_sha256": "5937e75b6873a19344116cf40404d9b1dfeeedb572842b7f061e307c92fd82f1"
+      "snapshot_sha256": "ebcae4de426fc559090f45e50371edf802a8825f2601cadcd13019407b9e880a"
     },
     ".gitignore": {
       "change": "new release infrastructure; not part of historical acquisition",
