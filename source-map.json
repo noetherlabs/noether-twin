@@ -2,13 +2,21 @@
   "acquisition_source_identifier": "809196f645cb606524648c926947424d53b04edc",
   "derived_report_source_identifier": "420f51c65730bc055de902e019ab493d2cd2dd12",
   "files": {
-    ".github/workflows/registration.yml": {
-      "change": "new release infrastructure; not part of historical acquisition",
+    ".github/dependabot.yml": {
+      "change": "Dependency update policy",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 2964,
-      "snapshot_sha256": "9ab58e1539f631120d4d3446c44324e3c7efbc1bbb20f4f6c6a8260ae54979f2"
+      "snapshot_bytes": 113,
+      "snapshot_sha256": "e49b0bad89c4caf2a07bb3fa625ff431977115a81a39b455061e96534be291a0"
+    },
+    ".github/workflows/registration.yml": {
+      "change": "Include contributor guide in review coverage",
+      "origin_bytes": null,
+      "origin_commit": null,
+      "origin_sha256": null,
+      "snapshot_bytes": 3126,
+      "snapshot_sha256": "5937e75b6873a19344116cf40404d9b1dfeeedb572842b7f061e307c92fd82f1"
     },
     ".gitignore": {
       "change": "new release infrastructure; not part of historical acquisition",
@@ -38,6 +46,14 @@
       "snapshot_bytes": 5,
       "snapshot_sha256": "49a506dd32096b010d75205acf3430c9ae6c40351888129499e5a5e487126c93"
     },
+    "CONTRIBUTING.md": {
+      "change": "Contributor checks and data boundaries",
+      "origin_bytes": null,
+      "origin_commit": null,
+      "origin_sha256": null,
+      "snapshot_bytes": 1818,
+      "snapshot_sha256": "2974d156239d114ab67b2526db0e0df08d27bad053998eb283803f4264a4365a"
+    },
     "LICENSE": {
       "change": "unchanged",
       "origin_bytes": 11358,
@@ -55,28 +71,36 @@
       "snapshot_sha256": "ca9e522724b3324533d87febc47eb30667e6b9b13ee00c56f2fda1440efb33be"
     },
     "README.md": {
-      "change": "new release infrastructure; not part of historical acquisition",
+      "change": "Contributor quick start and interpretation of the saved contrasts",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 6746,
-      "snapshot_sha256": "b56fe4454eedcc949370cd6435ea0b85c1470e463c67be6a33cceed430029fdf"
+      "snapshot_bytes": 8788,
+      "snapshot_sha256": "edf7308e1f8c4b7eda7433de1a1d4234533cd712884ba6ca74d8569fda9a9352"
+    },
+    "SECURITY.md": {
+      "change": "Reporting and environment guidance",
+      "origin_bytes": null,
+      "origin_commit": null,
+      "origin_sha256": null,
+      "snapshot_bytes": 1189,
+      "snapshot_sha256": "be78c5e2dd4ba2ba94160b808b91975d1887033f6eab13527de66097e9338c6a"
     },
     "docs/source-provenance.md": {
-      "change": "new release infrastructure; not part of historical acquisition",
+      "change": "Document the updated lock and canonical dataset location",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 1993,
-      "snapshot_sha256": "93720eeb889fb563713eca9e0d61d37b7598b53d3cb2b6c0eac18e0a5f748e46"
+      "snapshot_bytes": 2382,
+      "snapshot_sha256": "09101c07d6cd62682680c87d853f2a5c807d481b387b47d52a868b4ace107de0"
     },
     "docs/twin-registration.md": {
-      "change": "release documentation updated with dataset access; frozen acquisition protocol unchanged",
+      "change": "Canonical dataset location and current runtime",
       "origin_bytes": 8483,
       "origin_commit": "420f51c65730bc055de902e019ab493d2cd2dd12",
       "origin_sha256": "31ea7ec2c9e9d66e562ea29a0fc9cf54ee1439a90370b97882f2ffe5c2c57666",
-      "snapshot_bytes": 9577,
-      "snapshot_sha256": "9bf6bde415cc474f594a02b2b4a2649afe8f7039d9ab8135d78a9679b8fdd599"
+      "snapshot_bytes": 9739,
+      "snapshot_sha256": "c4561f7943efe587856138e7e219964f2b56cca551736a00603f9e3cc7db7bdb"
     },
     "pyproject.toml": {
       "acquisition_source_commit": "809196f645cb606524648c926947424d53b04edc",
@@ -160,6 +184,14 @@
       "snapshot_bytes": 664572,
       "snapshot_sha256": "97ff424898280f6c6965b54e52d834a7dc17d7fcb07b3cb925beaabca59afa93"
     },
+    "scripts/compare_grids.py": {
+      "change": "Recompute paired means using the saved summary",
+      "origin_bytes": null,
+      "origin_commit": null,
+      "origin_sha256": null,
+      "snapshot_bytes": 1380,
+      "snapshot_sha256": "188f212d97ae56767da45ce6a929c88f281e3f83fc0173046bfba2b8a62fe48f"
+    },
     "scripts/plot_registration_development.py": {
       "change": "unchanged",
       "origin_bytes": 9756,
@@ -169,12 +201,20 @@
       "snapshot_sha256": "10ab519d6a5315bafc7b90bb12890469e7920c343d3b19e46f843bdf2ba0a09d"
     },
     "scripts/run_registration.py": {
-      "change": "new release infrastructure; not part of historical acquisition",
+      "change": "Verify the exact updated lock and bind packets to the running source",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 28821,
-      "snapshot_sha256": "0879ce866cd6f736192b26714cd14c0db55977e125144ebe8e7ff391b7f66c19"
+      "snapshot_bytes": 29454,
+      "snapshot_sha256": "1015ecd5e8ac360d6ab29ab3f185b59a4093c3d78f108c348ddde5ed1cd0d8f9"
+    },
+    "scripts/update_source_map.py": {
+      "change": "Refresh named release files without modifying acquisition hashes",
+      "origin_bytes": null,
+      "origin_commit": null,
+      "origin_sha256": null,
+      "snapshot_bytes": 1658,
+      "snapshot_sha256": "1dbbaf19175865bcfaec4452820aa45f437e365d7a95acc09efc8c333f574d22"
     },
     "src/noether_optics/__init__.py": {
       "acquisition_source_commit": "809196f645cb606524648c926947424d53b04edc",
@@ -576,13 +616,29 @@
       "snapshot_bytes": 0,
       "snapshot_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
-    "tests/test_registration_launcher.py": {
-      "change": "new release infrastructure; not part of historical acquisition",
+    "tests/test_compare_grids.py": {
+      "change": "Check offsets, fallback counts and exclusion of mean diagnostics",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 21744,
-      "snapshot_sha256": "1ea7befc58d4a4bd0308a0d6c5350a1e30c4ba08148050e8a5e4797df8eb1391"
+      "snapshot_bytes": 1023,
+      "snapshot_sha256": "87893a9aaafd5f7189ca8da955c60dae0db0a9f8f8f27b127ac8d801e3c17d75"
+    },
+    "tests/test_registration_launcher.py": {
+      "change": "Exercise the distinction between acquisition and runtime hashes",
+      "origin_bytes": null,
+      "origin_commit": null,
+      "origin_sha256": null,
+      "snapshot_bytes": 22915,
+      "snapshot_sha256": "fa41fdfd1dd4880fbbf53c815c410932a8650270b16b7532c0b0f2f0da8488a8"
+    },
+    "tests/test_update_source_map.py": {
+      "change": "Reject updates to acquisition files and historical results",
+      "origin_bytes": null,
+      "origin_commit": null,
+      "origin_sha256": null,
+      "snapshot_bytes": 1315,
+      "snapshot_sha256": "a5b1781ca6368091bcc21734f44e343a1c9d41707311e5fbc4e0c0457f671c9e"
     },
     "tests/twin/__init__.py": {
       "acquisition_source_commit": "809196f645cb606524648c926947424d53b04edc",
@@ -617,14 +673,14 @@
     "uv.lock": {
       "acquisition_source_commit": "809196f645cb606524648c926947424d53b04edc",
       "acquisition_source_sha256": "f9e6e662596cc136b7a5c52c2fb9334917ae6d206e4f5f60263a0da5c733339a",
-      "change": "unchanged",
+      "change": "Security update to filelock 4.7.0 for new runs. Original acquisition digest retained.",
       "origin_bytes": 504210,
       "origin_commit": "420f51c65730bc055de902e019ab493d2cd2dd12",
       "origin_sha256": "f9e6e662596cc136b7a5c52c2fb9334917ae6d206e4f5f60263a0da5c733339a",
       "snapshot_bytes": 504210,
-      "snapshot_sha256": "f9e6e662596cc136b7a5c52c2fb9334917ae6d206e4f5f60263a0da5c733339a"
+      "snapshot_sha256": "bced3baca5e5c48ea564e200a06b235df29a11799566924d647c12f6fdd872c6"
     }
   },
   "schema": "noether-twin-source-map/1",
-  "scope": "Curated source snapshot; historical Git objects and raw acquisition are not included. Eight acquisition-bound files, original tests and environment definitions remain byte-identical. New release infrastructure and modified documentation are explicitly mapped. source-map.json is excluded from its own digest; runtime custody records its digest separately."
+  "scope": "Curated registration release. Seven acquisition files remain identical. The updated runtime lock and original acquisition lock have separate hashes. New release files have no historical source identity. The launcher hashes this map separately."
 }

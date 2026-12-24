@@ -27,7 +27,11 @@ from pathlib import Path, PurePosixPath
 GIB = 1024**3
 MIB = 1024**2
 SCHEMA = "noether-twin-registration-development-v1"
-VERSIONS = {"numpy": "2.4.6", "scipy": "1.17.1", "hcipy": "0.7.0", "dLux": "0.15.1",
+# The original lock remains identifiable in the retained report. Reproduction
+# accepts only this reviewed lock update, with the same scientific packages.
+ORIGINAL_LOCK = "f9e6e662596cc136b7a5c52c2fb9334917ae6d206e4f5f60263a0da5c733339a"
+RUNTIME_LOCK = "bced3baca5e5c48ea564e200a06b235df29a11799566924d647c12f6fdd872c6"
+VERSIONS = {"filelock": "4.7.0", "numpy": "2.4.6", "scipy": "1.17.1", "hcipy": "0.7.0", "dLux": "0.15.1",
             "jax": "0.10.2", "jaxlib": "0.10.2"}
 FLAGS = {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
          "NUMEXPR_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1", "JAX_PLATFORMS": "cpu",
@@ -236,7 +240,10 @@ def repository_binding(repository, *, require_git=False):
 def source_identity(repository):
     """Check the actual release tree without importing scientific packages."""
     provenance = read_json(repository / "results/registration_development_v1/provenance.json")
-    for name, expected in provenance["source_files"].items():
+    acquisition = provenance["source_files"]
+    require(acquisition.get("uv.lock") == ORIGINAL_LOCK, "acquisition_lock_changed")
+    run_source = {**acquisition, "uv.lock": RUNTIME_LOCK}
+    for name, expected in run_source.items():
         require(digest(repository / safe_relative(name)) == expected, "acquisition_source_changed")
     source_map = read_json(repository / "source-map.json")
     require(len(source_map["files"]) <= 256, "source_inventory_entry_bound")
@@ -252,7 +259,8 @@ def source_identity(repository):
     source = {name: digest(repository / safe_relative(name), maximum=8 * MIB) for name in sorted(names)}
     for name, row in source_map["files"].items():
         require(source[name] == row["snapshot_sha256"], "snapshot_source_changed")
-    return {"source_sha256": source, "acquisition_source_sha256": provenance["source_files"],
+    require(all(source.get(name) == expected for name, expected in run_source.items()), "run_source_changed")
+    return {"source_sha256": source, "acquisition_source_sha256": acquisition, "run_source_sha256": run_source,
             "repository": repository_binding(repository)}
 
 
@@ -450,7 +458,7 @@ def supervise(output, command, *, environment, identity, minimum_free, reserve_p
             require(not group_exists(child.pid), "descendants_survived_leader")
         guard()
         require(identity() == initial, "source_or_runtime_identity_changed")
-        evidence = packet_check(packet, initial["acquisition_source_sha256"])
+        evidence = packet_check(packet, initial["run_source_sha256"])
         guard()
     except BaseException as error:
         reason = str(error) if isinstance(error, GuardError) else type(error).__name__

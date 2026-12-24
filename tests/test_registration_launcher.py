@@ -26,7 +26,7 @@ def run_child(tmp_path, code, *, limits=None, identity=None, packet_check=None):
     result = runner.supervise(
         output, [sys.executable, "-I", "-B", "-c", code],
         environment={"PATH": os.environ.get("PATH", "/usr/bin:/bin")},
-        identity=identity or (lambda: {"acquisition_source_sha256": {}}), minimum_free=0,
+        identity=identity or (lambda: {"run_source_sha256": {}}), minimum_free=0,
         reserve_paths=[tmp_path], limits=limits or runner.Limits(wall_seconds=5, rss_bytes=256 * runner.MIB),
         packet_check=packet_check or (lambda packet, source: {"synthetic_packet": True}),
     )
@@ -179,7 +179,7 @@ if owner=='unrelated':
 # terminal kernel high-water check for a peak between sampling intervals.
 if owner=='owned': runner.rss_bytes=lambda pgid: 0
 result=runner.supervise(Path(output),[sys.executable,'-I','-B','-c',tiny+(';' + allocation if owner=='owned' else '')],
- environment={'PATH':os.environ.get('PATH','/usr/bin:/bin')},identity=lambda:{'acquisition_source_sha256':{}},
+ environment={'PATH':os.environ.get('PATH','/usr/bin:/bin')},identity=lambda:{'run_source_sha256':{}},
  minimum_free=0,reserve_paths=[Path(output).parent],limits=runner.Limits(wall_seconds=5,rss_bytes=64*runner.MIB),
  packet_check=lambda packet,source:{'synthetic_packet':True})
 assert result['group_absent'] and not runner.group_exists(result['owned_pgid']),result
@@ -217,7 +217,7 @@ def test_free_space_admission_failure_has_no_child(tmp_path, monkeypatch):
 
 
 def test_changed_identity_stops_before_success(tmp_path):
-    identities = iter([{"acquisition_source_sha256": {}}, {"acquisition_source_sha256": {}, "changed": True}])
+    identities = iter([{"run_source_sha256": {}}, {"run_source_sha256": {}, "changed": True}])
     output, result = run_child(tmp_path, TINY, identity=lambda: next(identities))
     assert result["status"] == "stopped" and result["reason"] == "source_or_runtime_identity_changed", result
     assert (output / "packet/retained.txt").exists()
@@ -431,7 +431,7 @@ def test_admission_metadata_limit_prevents_child_start(tmp_path, monkeypatch):
 
     monkeypatch.setattr(runner.subprocess, "Popen", forbidden)
     _, result = run_child(
-        tmp_path, TINY, identity=lambda: {"acquisition_source_sha256": {}, "oversize": "x" * 131072},
+        tmp_path, TINY, identity=lambda: {"run_source_sha256": {}, "oversize": "x" * 131072},
         limits=runner.Limits(wall_seconds=5, rss_bytes=256 * runner.MIB, runtime_bytes=65536),
     )
     assert result["status"] == "stopped" and "runtime_output_limit" in result["reason"]
@@ -450,3 +450,29 @@ def test_admission_checks_output_parent_reserve(tmp_path, monkeypatch):
     )
     assert result["status"] == "stopped" and result["reason"] == "free_space_reserve"
     assert result["owned_pgid"] is None
+
+
+def test_registration_distinguishes_historical_and_running_lock():
+    identity = runner.source_identity(SOURCE.parents[1])
+    historical = identity["acquisition_source_sha256"]
+    current = identity["run_source_sha256"]
+    assert historical["uv.lock"] != current["uv.lock"]
+    assert current == {**historical, "uv.lock": identity["source_sha256"]["uv.lock"]}
+
+
+def test_old_lock_is_rejected_for_new_acquisition(monkeypatch):
+    original = runner.digest
+    monkeypatch.setattr(runner, "digest", lambda path, *args, **kwargs:
+                        runner.ORIGINAL_LOCK if path.name == "uv.lock" else original(path, *args, **kwargs))
+    with pytest.raises(runner.GuardError, match="acquisition_source_changed"):
+        runner.source_identity(SOURCE.parents[1])
+
+
+def test_new_packet_uses_runtime_identity(tmp_path):
+    historical = {"uv.lock": runner.ORIGINAL_LOCK}
+    current = {"uv.lock": runner.RUNTIME_LOCK}
+    checked = []
+    run_child(tmp_path, TINY,
+              identity=lambda: {"acquisition_source_sha256": historical, "run_source_sha256": current},
+              packet_check=lambda packet, hashes: checked.append(hashes) or {"synthetic_packet": True})
+    assert checked == [current]
