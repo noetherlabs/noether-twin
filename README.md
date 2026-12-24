@@ -108,6 +108,10 @@ The experiment assumes a known flat incoming wavefront, fixed flux, gain and div
 
 The [raw dataset](https://huggingface.co/datasets/n01labs/twin-registration-development-v1) includes the unchanged 790-file acquisition, a 51-row index and scientific provenance under CC BY 4.0. See the [pinned loading example](docs/twin-registration.md#load-the-retained-data). These are development results. Held-out performance remains untested.
 
+## Cite
+
+Cite this repository with [CITATION.cff](CITATION.cff), or choose **Cite this repository** on GitHub. Noether Twin is part of the adaptive optics research at [Noether Labs](https://www.noether.one/research).
+
 ## Contribute
 
 - **Statistics** · Add the median paired loss to the [comparison script](scripts/compare_grids.py) alongside the mean. Include fallbacks and keep the three mean-image diagnostics separate.

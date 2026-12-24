@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Noether Twin: calibrating an optical model from camera images"
+abstract: "Fits the alignment of a simulated telescope optical model from calibration images and tests its predictions on new images."
+authors:
+  - family-names: Shaik
+    given-names: Salma
+    affiliation: Noether Labs
+version: "0.1.0"
+license: Apache-2.0
+url: "https://github.com/noetherlabs/noether-twin"
+repository-code: "https://github.com/noetherlabs/noether-twin"
+keywords:
+  - adaptive optics
+  - optical model
+  - calibration
+  - wavefront sensing
