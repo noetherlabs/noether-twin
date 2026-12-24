@@ -2,12 +2,13 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
 title: "Noether Twin: calibrating an optical model from camera images"
-abstract: "Fits the alignment of a simulated telescope optical model from calibration images and tests its predictions on new images."
+abstract: "Noether Twin tests how accurately an optical model predicts what a telescope will see. A simulated mirror is shifted relative to the telescope pupil, eight calibration images are used to estimate the shift, and the fitted model is scored on new images. The release holds the code, the protocol and the full development results. Built by Noether Labs, which develops adaptive optics software for satellite laser links (https://www.noether.one). All results are simulated."
 authors:
   - family-names: Shaik
     given-names: Salma
     affiliation: Noether Labs
 version: "0.1.0"
+date-released: "2026-12-25"
 license: Apache-2.0
 url: "https://github.com/noetherlabs/noether-twin"
 repository-code: "https://github.com/noetherlabs/noether-twin"
