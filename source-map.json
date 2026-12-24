@@ -71,12 +71,12 @@
       "snapshot_sha256": "ca9e522724b3324533d87febc47eb30667e6b9b13ee00c56f2fda1440efb33be"
     },
     "README.md": {
-      "change": "Contributor quick start and interpretation of the saved contrasts",
+      "change": "Update Hugging Face dataset references after organization rename",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 8788,
-      "snapshot_sha256": "edf7308e1f8c4b7eda7433de1a1d4234533cd712884ba6ca74d8569fda9a9352"
+      "snapshot_bytes": 8800,
+      "snapshot_sha256": "1607c62fc8ed0a290cffbfb8a1ba565391eabda7cced9dd212ff270e9a71fa4b"
     },
     "SECURITY.md": {
       "change": "Reporting and environment guidance",
@@ -87,20 +87,20 @@
       "snapshot_sha256": "be78c5e2dd4ba2ba94160b808b91975d1887033f6eab13527de66097e9338c6a"
     },
     "docs/source-provenance.md": {
-      "change": "Document the updated lock and canonical dataset location",
+      "change": "Update Hugging Face dataset references after organization rename",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 2382,
-      "snapshot_sha256": "09101c07d6cd62682680c87d853f2a5c807d481b387b47d52a868b4ace107de0"
+      "snapshot_bytes": 2386,
+      "snapshot_sha256": "0e2a08145cc03a3ba8fe8aa15187be73c6005cb6d8218b1fdd99ddb959cc0f79"
     },
     "docs/twin-registration.md": {
-      "change": "Canonical dataset location and current runtime",
+      "change": "Update Hugging Face dataset references after organization rename",
       "origin_bytes": 8483,
       "origin_commit": "420f51c65730bc055de902e019ab493d2cd2dd12",
       "origin_sha256": "31ea7ec2c9e9d66e562ea29a0fc9cf54ee1439a90370b97882f2ffe5c2c57666",
-      "snapshot_bytes": 9739,
-      "snapshot_sha256": "c4561f7943efe587856138e7e219964f2b56cca551736a00603f9e3cc7db7bdb"
+      "snapshot_bytes": 9747,
+      "snapshot_sha256": "a04f310b700bc7f2a10dfa65b0671dd1c045468009d61af9d715ff8aed6e7346"
     },
     "pyproject.toml": {
       "acquisition_source_commit": "809196f645cb606524648c926947424d53b04edc",

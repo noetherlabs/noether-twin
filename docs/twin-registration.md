@@ -114,13 +114,13 @@ the observed sensitivity; agreement alone establishes no limiting mechanism.
 
 ## Load the retained data
 
-The [Hugging Face dataset](https://huggingface.co/datasets/n01labs/twin-registration-development-v1) contains the original 790-file scientific packet under CC BY 4.0. In a separate analysis environment with `datasets` installed, load the navigation index at this fixed dataset revision:
+The [Hugging Face dataset](https://huggingface.co/datasets/noetherlabs/twin-registration-development-v1) contains the original 790-file scientific packet under CC BY 4.0. In a separate analysis environment with `datasets` installed, load the navigation index at this fixed dataset revision:
 
 ```python
 from datasets import load_dataset
 
 units = load_dataset(
-    "n01labs/twin-registration-development-v1",
+    "noetherlabs/twin-registration-development-v1",
     "units",
     split="development",
     revision="57f9c9e6bdbe794d199de4de21692c10d27fcfe3",

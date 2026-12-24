@@ -10,7 +10,7 @@
   <a href="#check-the-result">Quick start</a> &nbsp;·&nbsp;
   <a href="docs/twin-registration.md">Protocol</a> &nbsp;·&nbsp;
   <a href="#install-and-check">Reproduce</a> &nbsp;·&nbsp;
-  <a href="https://huggingface.co/datasets/n01labs/twin-registration-development-v1">Dataset</a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/datasets/noetherlabs/twin-registration-development-v1">Dataset</a> &nbsp;·&nbsp;
   <a href="results/registration_development_v1/summary.json">Results&nbsp;JSON</a> &nbsp;·&nbsp;
   <a href="#contribute">Contribute</a>
 </p>
@@ -106,7 +106,7 @@ The checkout lock coordinates this launcher only. The sampled controls support r
 
 The experiment assumes a known flat incoming wavefront, fixed flux, gain and diversity, and three mirror–pupil offsets. Each state has 16 noisy realizations and a separate mean-image diagnostic. These simulations measure image prediction. Hardware performance, calibration drift and closed-loop control require separate tests. Component timings include evidence I/O.
 
-The [raw dataset](https://huggingface.co/datasets/n01labs/twin-registration-development-v1) includes the unchanged 790-file acquisition, a 51-row index and scientific provenance under CC BY 4.0. See the [pinned loading example](docs/twin-registration.md#load-the-retained-data). These are development results. Held-out performance remains untested.
+The [raw dataset](https://huggingface.co/datasets/noetherlabs/twin-registration-development-v1) includes the unchanged 790-file acquisition, a 51-row index and scientific provenance under CC BY 4.0. See the [pinned loading example](docs/twin-registration.md#load-the-retained-data). These are development results. Held-out performance remains untested.
 
 ## Contribute
 
@@ -121,7 +121,7 @@ The [raw dataset](https://huggingface.co/datasets/n01labs/twin-registration-deve
 <p align="center">
   <a href="https://www.noether.one">Website</a> ·
   <a href="https://github.com/noetherlabs">GitHub</a> ·
-  <a href="https://huggingface.co/datasets/n01labs/twin-registration-development-v1">Hugging Face</a> ·
+  <a href="https://huggingface.co/datasets/noetherlabs/twin-registration-development-v1">Hugging Face</a> ·
   <a href="https://x.com/n01labs">X</a> ·
   <a href="https://github.com/noetherlabs/noether-twin/issues">Issues</a>
 </p>
