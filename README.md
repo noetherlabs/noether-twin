@@ -18,6 +18,7 @@
 <p align="center">
   <a href="https://github.com/noetherlabs/noether-twin/actions/workflows/registration.yml"><img src="https://img.shields.io/github/actions/workflow/status/noetherlabs/noether-twin/registration.yml?branch=main&amp;label=tests" alt="Noether Twin test status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-Apache--2.0-555b86" alt="Code license, Apache 2.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25613505"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25613505-555b86" alt="DOI 10.5281/zenodo.25613505"></a>
 </p>
 
 **Noether Twin** tests how accurately an optical model predicts what a telescope will see. We shifted a simulated mirror relative to the telescope pupil, then used eight calibration images to estimate the shift. We scored the model on new images.

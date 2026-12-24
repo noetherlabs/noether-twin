@@ -71,12 +71,12 @@
       "snapshot_sha256": "ca9e522724b3324533d87febc47eb30667e6b9b13ee00c56f2fda1440efb33be"
     },
     "README.md": {
-      "change": "Contributor quick start, citation and interpretation of the saved contrasts",
+      "change": "Add the archive DOI",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 9006,
-      "snapshot_sha256": "2ad399090ad6930fde5b159052473385811c2a066ea20d48086836dd9107df40"
+      "snapshot_bytes": 9174,
+      "snapshot_sha256": "4a60f414eadec13450519ac5c375c195fda6a0d3818ed80ce536ac89c48133d4"
     },
     "SECURITY.md": {
       "change": "Reporting and environment guidance",
