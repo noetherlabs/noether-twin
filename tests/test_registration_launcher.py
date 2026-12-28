@@ -452,20 +452,37 @@ def test_admission_checks_output_parent_reserve(tmp_path, monkeypatch):
     assert result["owned_pgid"] is None
 
 
-def test_registration_distinguishes_historical_and_running_lock():
+def test_registration_distinguishes_historical_and_running_environments():
     identity = runner.source_identity(SOURCE.parents[1])
     historical = identity["acquisition_source_sha256"]
     current = identity["run_source_sha256"]
     assert historical["uv.lock"] != current["uv.lock"]
-    assert current == {**historical, "uv.lock": identity["source_sha256"]["uv.lock"]}
+    assert historical["pyproject.toml"] != current["pyproject.toml"]
+    assert current == {**historical, "uv.lock": identity["source_sha256"]["uv.lock"],
+                       "pyproject.toml": identity["source_sha256"]["pyproject.toml"]}
 
 
-def test_old_lock_is_rejected_for_new_acquisition(monkeypatch):
+@pytest.mark.parametrize(("file", "old_hash"), [
+    ("uv.lock", runner.ORIGINAL_LOCK), ("pyproject.toml", runner.ORIGINAL_PROJECT),
+])
+def test_old_environment_is_rejected_for_new_acquisition(monkeypatch, file, old_hash):
     original = runner.digest
     monkeypatch.setattr(runner, "digest", lambda path, *args, **kwargs:
-                        runner.ORIGINAL_LOCK if path.name == "uv.lock" else original(path, *args, **kwargs))
+                        old_hash if path.name == file else original(path, *args, **kwargs))
     with pytest.raises(runner.GuardError, match="acquisition_source_changed"):
         runner.source_identity(SOURCE.parents[1])
+
+
+@pytest.mark.parametrize("record", [None, json.dumps({"url": "https://example.org/other.tar.gz"})])
+def test_unverified_pillow_source_is_rejected(monkeypatch, record):
+    distribution = SimpleNamespace(read_text=lambda _: record)
+    monkeypatch.setattr(runner.importlib.metadata, "distribution", lambda name: distribution)
+    with pytest.raises(runner.GuardError, match="pillow_source_mismatch"):
+        runner.pillow_source()
+
+
+def test_pillow_installed_from_locked_archive():
+    assert runner.pillow_source() == runner.PILLOW_URL
 
 
 def test_new_packet_uses_runtime_identity(tmp_path):

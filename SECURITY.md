@@ -8,6 +8,8 @@ Remove access tokens, personal paths, station identifiers and third-party teleme
 
 Use the maintained `uv.lock` and a fresh virtual environment. The current lock uses filelock 4.7.0. [Source provenance](docs/source-provenance.md) explains the difference from the historical lock.
 
-The plotting stack includes Pillow 13.0.0. [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) concerns ImageMath integer division and modulo. The study and plotting code do not use that API. Avoid evaluating untrusted image expressions.
+HCIPy and Matplotlib both require Pillow. The maintained environment builds [Pillow’s upstream fix](https://github.com/python-pillow/Pillow/pull/10641) for [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) from source. The manifest and lock pin the commit and archive checksum. The launcher checks the installation source because multiple builds can share the same development version.
+
+When a fixed wheel is available, update both environment files and the launcher together. Until then, use `uv sync --locked` and avoid evaluating untrusted image expressions.
 
 Only run reviewed code. The launcher checks source hashes and resource limits. It cannot isolate arbitrary Python code. Keep private recordings outside the checkout and load numerical archives with object deserialization disabled.

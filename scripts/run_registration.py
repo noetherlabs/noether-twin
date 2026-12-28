@@ -27,12 +27,15 @@ from pathlib import Path, PurePosixPath
 GIB = 1024**3
 MIB = 1024**2
 SCHEMA = "noether-twin-registration-development-v1"
-# The original lock remains identifiable in the retained report. Reproduction
-# accepts only this reviewed lock update, with the same scientific packages.
+# Keep both acquisition records immutable. Only the two reviewed environment
+# files differ in new runs. All six scientific source files retain their hashes.
+ORIGINAL_PROJECT = "a27d433d2a5c381eb840bf8aef7e58c6fbda6e5addc31a8c26c1065583b6efa4"
+RUNTIME_PROJECT = "c8d9da11cb3411a5cac24ddb2e03f4fa53f69345b3ae7792baf2cccf61d999ad"
 ORIGINAL_LOCK = "f9e6e662596cc136b7a5c52c2fb9334917ae6d206e4f5f60263a0da5c733339a"
-RUNTIME_LOCK = "bced3baca5e5c48ea564e200a06b235df29a11799566924d647c12f6fdd872c6"
+RUNTIME_LOCK = "4c49e61edf1910b0cbc59ceb730913cc6c1033c0cda02d210678b719fcaa364f"
+PILLOW_URL = "https://github.com/python-pillow/Pillow/archive/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08.tar.gz"
 VERSIONS = {"filelock": "4.7.0", "numpy": "2.4.6", "scipy": "1.17.1", "hcipy": "0.7.0", "dLux": "0.15.1",
-            "jax": "0.10.2", "jaxlib": "0.10.2"}
+            "jax": "0.10.2", "jaxlib": "0.10.2", "pillow": "13.1.0.dev0"}
 FLAGS = {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
          "NUMEXPR_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1", "JAX_PLATFORMS": "cpu",
          "JAX_ENABLE_X64": "true", "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false",
@@ -242,7 +245,8 @@ def source_identity(repository):
     provenance = read_json(repository / "results/registration_development_v1/provenance.json")
     acquisition = provenance["source_files"]
     require(acquisition.get("uv.lock") == ORIGINAL_LOCK, "acquisition_lock_changed")
-    run_source = {**acquisition, "uv.lock": RUNTIME_LOCK}
+    require(acquisition.get("pyproject.toml") == ORIGINAL_PROJECT, "acquisition_project_changed")
+    run_source = {**acquisition, "uv.lock": RUNTIME_LOCK, "pyproject.toml": RUNTIME_PROJECT}
     for name, expected in run_source.items():
         require(digest(repository / safe_relative(name)) == expected, "acquisition_source_changed")
     source_map = read_json(repository / "source-map.json")
@@ -264,11 +268,18 @@ def source_identity(repository):
             "repository": repository_binding(repository)}
 
 
+def pillow_source():
+    # A development version string alone cannot identify the fixed upstream commit.
+    record = importlib.metadata.distribution("pillow").read_text("direct_url.json")
+    require(record is not None and json.loads(record).get("url") == PILLOW_URL, "pillow_source_mismatch")
+    return PILLOW_URL
+
+
 def release_identity(repository):
     require(sys.version_info[:3] == (3, 11, 15), "python_version_mismatch")
     versions = {name: importlib.metadata.version(name) for name in VERSIONS}
     require(versions == VERSIONS, "scientific_version_mismatch")
-    return {**source_identity(repository),
+    return {**source_identity(repository), "pillow_source": pillow_source(),
             "python_version": platform.python_version(), "interpreter_sha256": digest(Path(sys.executable).resolve()),
             "platform": cpu_identity(), "versions": versions, "native_libraries": native_identity(),
             "numerical_environment": FLAGS, "replay_claim": "provenance_only;not_a_bitwise_replay_guarantee"}
