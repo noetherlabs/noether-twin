@@ -68,6 +68,12 @@ jobs:
           version: '0.13.7'
           python-version: '3.11.15'
           enable-cache: 'false'
+      - name: Install native headers for the pinned Pillow source
+        run: |
+          if [[ ! -f /usr/include/jpeglib.h || ! -f /usr/include/zlib.h ]]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libjpeg-dev zlib1g-dev
+          fi
       - name: Install the committed CPU test environment
         run: uv sync --locked --extra jax --extra dev
       - name: Record source and environment identities

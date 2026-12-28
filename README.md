@@ -66,6 +66,8 @@ Across all grids, the 63 unresolved fits met the stationarity criterion. Their e
 
 From this checkout, use [uv](https://docs.astral.sh/uv/) and a fresh environment. The distribution and import names remain `noether-optics` and `noether_optics` to preserve the acquisition source. Keep this environment separate from other Noether repositories using those names.
 
+This release builds [Pillow from a pinned upstream commit](SECURITY.md#running-the-study). Install a C compiler and the JPEG and zlib development headers first. On Ubuntu, use `sudo apt install build-essential libjpeg-dev zlib1g-dev`. On macOS, install the Xcode command line tools and run `brew install jpeg-turbo` if JPEG headers are missing.
+
 ```bash
 uv sync --locked --python 3.11.15 --extra jax --extra dev
 JAX_PLATFORMS=cpu JAX_ENABLE_X64=true OMP_NUM_THREADS=1 \
