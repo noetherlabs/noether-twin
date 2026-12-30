@@ -71,12 +71,12 @@
       "snapshot_sha256": "ca9e522724b3324533d87febc47eb30667e6b9b13ee00c56f2fda1440efb33be"
     },
     "README.md": {
-      "change": "Document prerequisites for the pinned Pillow build.",
+      "change": "Update Hugging Face dataset references after organization rename",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 9520,
-      "snapshot_sha256": "26bdbec1b5625226b1e5e8267612a759b9a0e54f96508b74010fbcfaeb6a3adb"
+      "snapshot_bytes": 9532,
+      "snapshot_sha256": "a0f56825ff5da432e78247ca27bdfc65da9fb145b46d7924019c6b2dfd474b69"
     },
     "SECURITY.md": {
       "change": "Explain the pinned upstream fix pending a patched wheel.",
@@ -87,20 +87,20 @@
       "snapshot_sha256": "921e8184e6efdff8fe76a85e3897226f36ca773ec8b3562f91d475bb295af9ae"
     },
     "docs/source-provenance.md": {
-      "change": "Distinguish the original acquisition manifest and lock from the maintained environment.",
+      "change": "Update Hugging Face dataset references after organization rename",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 2609,
-      "snapshot_sha256": "bfded294b22d0db2e8d610b6598a4d2824d643c7d5cc5243964bbb23839f1f7c"
+      "snapshot_bytes": 2613,
+      "snapshot_sha256": "6b82d482b6209c8633afd2e982f93c90d002df90d00bd19a4809c068bddc5e69"
     },
     "docs/twin-registration.md": {
-      "change": "Canonical dataset location and current runtime",
+      "change": "Update Hugging Face dataset references after organization rename",
       "origin_bytes": 8483,
       "origin_commit": "420f51c65730bc055de902e019ab493d2cd2dd12",
       "origin_sha256": "31ea7ec2c9e9d66e562ea29a0fc9cf54ee1439a90370b97882f2ffe5c2c57666",
-      "snapshot_bytes": 9739,
-      "snapshot_sha256": "c4561f7943efe587856138e7e219964f2b56cca551736a00603f9e3cc7db7bdb"
+      "snapshot_bytes": 9747,
+      "snapshot_sha256": "a04f310b700bc7f2a10dfa65b0671dd1c045468009d61af9d715ff8aed6e7346"
     },
     "pyproject.toml": {
       "acquisition_source_commit": "809196f645cb606524648c926947424d53b04edc",
