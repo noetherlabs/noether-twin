@@ -18,6 +18,7 @@
 <p align="center">
   <a href="https://github.com/noetherlabs/noether-twin/actions/workflows/registration.yml"><img src="https://img.shields.io/github/actions/workflow/status/noetherlabs/noether-twin/registration.yml?branch=main&amp;label=tests" alt="Noether Twin test status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-Apache--2.0-555b86" alt="Code license, Apache 2.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25613505"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25613505-555b86" alt="DOI 10.5281/zenodo.25613505"></a>
 </p>
 
 **Noether Twin** tests how accurately an optical model predicts what a telescope will see. We shifted a simulated mirror relative to the telescope pupil, then used eight calibration images to estimate the shift. We scored the model on new images.
@@ -65,6 +66,8 @@ Across all grids, the 63 unresolved fits met the stationarity criterion. Their e
 
 From this checkout, use [uv](https://docs.astral.sh/uv/) and a fresh environment. The distribution and import names remain `noether-optics` and `noether_optics` to preserve the acquisition source. Keep this environment separate from other Noether repositories using those names.
 
+This release builds [Pillow from a pinned upstream commit](SECURITY.md#running-the-study). Install a C compiler and the JPEG and zlib development headers first. On Ubuntu, use `sudo apt install build-essential libjpeg-dev zlib1g-dev`. On macOS, install the Xcode command line tools and run `brew install jpeg-turbo` if JPEG headers are missing.
+
 ```bash
 uv sync --locked --python 3.11.15 --extra jax --extra dev
 JAX_PLATFORMS=cpu JAX_ENABLE_X64=true OMP_NUM_THREADS=1 \
@@ -107,6 +110,10 @@ The checkout lock coordinates this launcher only. The sampled controls support r
 The experiment assumes a known flat incoming wavefront, fixed flux, gain and diversity, and three mirror–pupil offsets. Each state has 16 noisy realizations and a separate mean-image diagnostic. These simulations measure image prediction. Hardware performance, calibration drift and closed-loop control require separate tests. Component timings include evidence I/O.
 
 The [raw dataset](https://huggingface.co/datasets/noetherlabs/twin-registration-development-v1) includes the unchanged 790-file acquisition, a 51-row index and scientific provenance under CC BY 4.0. See the [pinned loading example](docs/twin-registration.md#load-the-retained-data). These are development results. Held-out performance remains untested.
+
+## Cite
+
+Cite this repository with [CITATION.cff](CITATION.cff), or choose **Cite this repository** on GitHub. Noether Twin is part of the adaptive optics research at [Noether Labs](https://www.noether.one/research).
 
 ## Contribute
 

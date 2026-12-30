@@ -1,0 +1,25 @@
+{
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "PROTOCOL.md": "4d4ab8bc2a1f59ec67602e3f7363b862026a32c1194806eeff5ff2f01086551e",
+    "acquire.py": "c773b829d37166efc65a59d0c6d046c7dc9253ef91e853176df05f5debcc5494",
+    "analyze.py": "66fcf7244477f5864c44bc5bf16a86ee16b4461054eb25c150645f3a701fb433",
+    "methods.py": "979dec240508049db77aae5653208b78c296e2806967b30cbe816fc2af7435a5",
+    "noether_optics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "noether_optics/bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "noether_optics/bench/twin_development.py": "5db68fb6bd9441da6b313170f2bfab0d08f2fbbdf0cc5038ea2e155a88ea4049",
+    "noether_optics/bench/twin_intervention.py": "141124e2c743f98c29bc459ee5a8263ab598b667b31bb0213bdb03784f75e0b9",
+    "noether_optics/bench/twin_registration.py": "6e6eef808ed7aa0a3bd717f43d7deacc910277387ba041daf9d12a0704b85605",
+    "noether_optics/twin/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "noether_optics/twin/phase_diversity.py": "5e4cc909cc1f7b4248a54423d89e83c97626c1f7a686839aa27fda13ce6f9099",
+    "noether_optics/twin/registration.py": "973bcaa2738139ca43d086cfb40203a799254fcf5d11dc33c28e3951c4c77fed",
+    "noether_optics/twin/registration_refinement.py": "e6e11aae305ae5663c241008ce5381f4ccd76913ff37d72772e38a3296d75b9a",
+    "noether_optics/twin/scaled.py": "8c1c6f5af82db8c8884ee0b4e90b60efdf4f55af53d616cbbc5cb44bb0ff855d",
+    "noether_optics/twin/static_mirror.py": "44fb56d412a4da4ec37c6e7174f08ae0e7a6e793a4f5612c4ed3bc00ceebd9fc",
+    "supervise.py": "0c97eef4e39992d02f313b64d4778553396e90e56ac8f7a756e341fa4512e34d",
+    "test.log": "1daec5be2ac7046cafe9c330932311278f5dd42be403d62516b6804f708cd94b",
+    "test_changes.py": "a6ff659ff620580aa1490aae71f81b8542afa4fb1bed2beb65a111cc6c2e6a4f",
+    "test_registration_refinement.py": "198ac57c12b86cd6075c911256db53ecfd3f4d9aa361c27cfece5efd8a93318f"
+  },
+  "utc": "2026-12-29T11:10:36.364095+00:00"
+}

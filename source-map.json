@@ -11,12 +11,12 @@
       "snapshot_sha256": "e49b0bad89c4caf2a07bb3fa625ff431977115a81a39b455061e96534be291a0"
     },
     ".github/workflows/registration.yml": {
-      "change": "Include contributor guide in review coverage",
+      "change": "Install the development headers needed to build Pillow from the upstream source.",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 3126,
-      "snapshot_sha256": "5937e75b6873a19344116cf40404d9b1dfeeedb572842b7f061e307c92fd82f1"
+      "snapshot_bytes": 3416,
+      "snapshot_sha256": "0fd9662dd27ac224987da6e42198c518b2bcf1cec0a98c604e96a87ab21d961f"
     },
     ".gitignore": {
       "change": "new release infrastructure; not part of historical acquisition",
@@ -75,24 +75,24 @@
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 8800,
-      "snapshot_sha256": "1607c62fc8ed0a290cffbfb8a1ba565391eabda7cced9dd212ff270e9a71fa4b"
+      "snapshot_bytes": 9532,
+      "snapshot_sha256": "a0f56825ff5da432e78247ca27bdfc65da9fb145b46d7924019c6b2dfd474b69"
     },
     "SECURITY.md": {
-      "change": "Reporting and environment guidance",
+      "change": "Explain the pinned upstream fix pending a patched wheel.",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 1189,
-      "snapshot_sha256": "be78c5e2dd4ba2ba94160b808b91975d1887033f6eab13527de66097e9338c6a"
+      "snapshot_bytes": 1517,
+      "snapshot_sha256": "921e8184e6efdff8fe76a85e3897226f36ca773ec8b3562f91d475bb295af9ae"
     },
     "docs/source-provenance.md": {
       "change": "Update Hugging Face dataset references after organization rename",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 2386,
-      "snapshot_sha256": "0e2a08145cc03a3ba8fe8aa15187be73c6005cb6d8218b1fdd99ddb959cc0f79"
+      "snapshot_bytes": 2613,
+      "snapshot_sha256": "6b82d482b6209c8633afd2e982f93c90d002df90d00bd19a4809c068bddc5e69"
     },
     "docs/twin-registration.md": {
       "change": "Update Hugging Face dataset references after organization rename",
@@ -105,12 +105,12 @@
     "pyproject.toml": {
       "acquisition_source_commit": "809196f645cb606524648c926947424d53b04edc",
       "acquisition_source_sha256": "a27d433d2a5c381eb840bf8aef7e58c6fbda6e5addc31a8c26c1065583b6efa4",
-      "change": "unchanged",
+      "change": "Pin the upstream Pillow fix by commit and archive digest for the maintained environment.",
       "origin_bytes": 1127,
       "origin_commit": "420f51c65730bc055de902e019ab493d2cd2dd12",
       "origin_sha256": "a27d433d2a5c381eb840bf8aef7e58c6fbda6e5addc31a8c26c1065583b6efa4",
-      "snapshot_bytes": 1127,
-      "snapshot_sha256": "a27d433d2a5c381eb840bf8aef7e58c6fbda6e5addc31a8c26c1065583b6efa4"
+      "snapshot_bytes": 1436,
+      "snapshot_sha256": "c8d9da11cb3411a5cac24ddb2e03f4fa53f69345b3ae7792baf2cccf61d999ad"
     },
     "results/registration_development_v1/README.md": {
       "change": "release documentation updated; numerical evidence unchanged",
@@ -201,12 +201,12 @@
       "snapshot_sha256": "10ab519d6a5315bafc7b90bb12890469e7920c343d3b19e46f843bdf2ba0a09d"
     },
     "scripts/run_registration.py": {
-      "change": "Verify the exact updated lock and bind packets to the running source",
+      "change": "Verify the historical and current environment files and require the pinned Pillow source.",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 29454,
-      "snapshot_sha256": "1015ecd5e8ac360d6ab29ab3f185b59a4093c3d78f108c348ddde5ed1cd0d8f9"
+      "snapshot_bytes": 30250,
+      "snapshot_sha256": "439a75370034bc18385f07269bdbc82059abd6195f71229bc6b16d08631c0982"
     },
     "scripts/update_source_map.py": {
       "change": "Refresh named release files without modifying acquisition hashes",
@@ -625,12 +625,12 @@
       "snapshot_sha256": "87893a9aaafd5f7189ca8da955c60dae0db0a9f8f8f27b127ac8d801e3c17d75"
     },
     "tests/test_registration_launcher.py": {
-      "change": "Exercise the distinction between acquisition and runtime hashes",
+      "change": "Check both environment identities and reject an unverified Pillow source.",
       "origin_bytes": null,
       "origin_commit": null,
       "origin_sha256": null,
-      "snapshot_bytes": 22915,
-      "snapshot_sha256": "fa41fdfd1dd4880fbbf53c815c410932a8650270b16b7532c0b0f2f0da8488a8"
+      "snapshot_bytes": 23759,
+      "snapshot_sha256": "543cf2070065fb9e46b32de52746a87624e45dc10afd94f0e5952eab8ad0ff9c"
     },
     "tests/test_update_source_map.py": {
       "change": "Reject updates to acquisition files and historical results",
@@ -673,14 +673,14 @@
     "uv.lock": {
       "acquisition_source_commit": "809196f645cb606524648c926947424d53b04edc",
       "acquisition_source_sha256": "f9e6e662596cc136b7a5c52c2fb9334917ae6d206e4f5f60263a0da5c733339a",
-      "change": "Security update to filelock 4.7.0 for new runs. Original acquisition digest retained.",
+      "change": "Security updates to filelock 4.7.0 and the pinned upstream Pillow fix. Original acquisition digest retained.",
       "origin_bytes": 504210,
       "origin_commit": "420f51c65730bc055de902e019ab493d2cd2dd12",
       "origin_sha256": "f9e6e662596cc136b7a5c52c2fb9334917ae6d206e4f5f60263a0da5c733339a",
-      "snapshot_bytes": 504210,
-      "snapshot_sha256": "bced3baca5e5c48ea564e200a06b235df29a11799566924d647c12f6fdd872c6"
+      "snapshot_bytes": 479908,
+      "snapshot_sha256": "4c49e61edf1910b0cbc59ceb730913cc6c1033c0cda02d210678b719fcaa364f"
     }
   },
   "schema": "noether-twin-source-map/1",
-  "scope": "Curated registration release. Seven acquisition files remain identical. The updated runtime lock and original acquisition lock have separate hashes. New release files have no historical source identity. The launcher hashes this map separately."
+  "scope": "Curated registration release. All six scientific acquisition files remain identical. The maintained environment and original acquisition environment have separate hashes. New release files have no historical source identity. The launcher hashes this map separately."
 }
